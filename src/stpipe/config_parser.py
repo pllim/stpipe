@@ -69,7 +69,7 @@ def _get_output_file_check(root_dir):
             path = root_dir / path
 
         path = path.absolute()
-        os.makedirs(path.parent, exist_ok=True)
+        path.mkdir(parents=True, exist_ok=True)
 
         return str(path)
 

@@ -6,7 +6,7 @@ import asdf
 import pytest
 
 from steps import MakeListPipeline, MakeListStep
-from stpipe import Step
+from stpipe import Pipeline, Step
 from stpipe._config import StepConfig
 from stpipe.exceptions import ValidationError
 
@@ -137,6 +137,16 @@ def test_makeliststep_call_from_within_pipeline():
     config_file = get_pkg_data_filename("steps/makelist_pipeline.cfg")
     results = MakeListPipeline.call(config_file=config_file)
     assert results == [43.0, "My hovercraft is full of eels.", False]
+
+
+@pytest.mark.parametrize("is_path", [False, True])
+def test_pipeline_from_config_file(is_path):
+    config_file = get_pkg_data_filename("steps/makelist_pipeline.cfg")
+    if is_path:
+        config_file = pathlib.Path(config_file)
+
+    pipeline = Pipeline.from_config_file(config_file)
+    assert isinstance(pipeline, MakeListPipeline)
 
 
 def test_step_from_asdf_noname():
